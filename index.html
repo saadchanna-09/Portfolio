@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saad Gul Channa — Full Stack Web Developer &amp; AI Enthusiast</title>
+<meta name="description" content="Portfolio of Saad Gul Channa, a Software Engineering student and Full Stack Web Developer building intelligent, scalable web applications with React, Node.js and AI.">
+<meta name="theme-color" content="#0D1117">
+<meta property="og:title" content="Saad Gul Channa — Full Stack Web Developer">
+<meta property="og:description" content="Building intelligent web experiences where clean design meets scalable engineering.">
+<meta property="og:type" content="website">
+
+<!-- ============ SECURITY: HTML-enforceable headers ============
+     X-Frame-Options, X-Content-Type-Options, Permissions-Policy and
+     Strict-Transport-Security are HTTP-only directives and CANNOT be set
+     reliably via <meta> — they are configured at the hosting layer for
+     Vercel/Netlify in vercel.json / _headers (see project root). The two
+     directives below ARE honored via <meta> and are set here as
+     defense-in-depth even though the host config also sets them. -->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' https://cdn.jsdelivr.net;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src 'self' https://fonts.gstatic.com;
+  img-src 'self' data:;
+  connect-src 'self' https://api.emailjs.com;
+  frame-ancestors 'self';
+  base-uri 'self';
+  form-action 'self' mailto:;
+  object-src 'none';
+  upgrade-insecure-requests;
+">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/fx.css">
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="boot-core">
+    <svg viewBox="0 0 110 110">
+      <circle class="boot-ring r1" cx="55" cy="55" r="48"/>
+      <circle class="boot-ring r2" cx="55" cy="55" r="34"/>
+      <circle class="boot-core-dot" cx="55" cy="55" r="5"/>
+    </svg>
+  </div>
+  <div class="boot-log" id="bootLog"></div>
+  <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+</div>
+
+<div id="scroll-progress"></div>
+<div id="spotlight"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div id="aiOrb" aria-hidden="true"></div>
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+<canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
+
+<div class="circuit-bg" aria-hidden="true"></div>
+<svg class="circuit-svg" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 1400">
+  <path d="M0 120 H260 V300 H520 V80 H900 V400 H1200"/>
+  <path d="M0 460 H180 V620 H460 V520 H820 V740 H1200"/>
+  <path d="M0 900 H320 V760 H600 V980 H980 V820 H1200"/>
+  <path d="M0 1220 H240 V1080 H560 V1300 H1200"/>
+  <circle cx="260" cy="120" r="4"/><circle cx="520" cy="300" r="4"/><circle cx="900" cy="80" r="4"/>
+  <circle cx="180" cy="460" r="4"/><circle cx="460" cy="620" r="4"/><circle cx="820" cy="520" r="4"/>
+  <circle cx="320" cy="900" r="4"/><circle cx="600" cy="760" r="4"/><circle cx="980" cy="980" r="4"/>
+</svg>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="dot"></span>SGC<span style="color:var(--muted); font-weight:400;">.dev</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-nav>About</a></li>
+      <li><a href="#skills" data-nav>Skills</a></li>
+      <li><a href="#projects" data-nav>Projects</a></li>
+      <li><a href="#timeline" data-nav>Journey</a></li>
+      <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta magnetic">Let's Talk</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-fx-layer" aria-hidden="true">
+      <canvas id="globe-canvas"></canvas>
+      <div class="energy-core">
+        <svg viewBox="0 0 420 420">
+          <g transform="translate(210,210)">
+            <circle class="ec-ring a" r="170"/>
+            <circle class="ec-ring b" r="130"/>
+            <circle class="ec-ring c" r="195"/>
+            <g class="ec-spokes">
+              <line x1="-190" y1="0" x2="190" y2="0"/>
+              <line x1="0" y1="-190" x2="0" y2="190"/>
+              <line x1="-134" y1="-134" x2="134" y2="134"/>
+              <line x1="-134" y1="134" x2="134" y2="-134"/>
+            </g>
+            <circle class="ec-ripple" r="60"/>
+            <circle class="ec-ripple d2" r="60"/>
+            <circle class="ec-ripple d3" r="60"/>
+            <circle class="ec-core" r="14"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-kicker reveal in"><span class="blink"></span>AVAILABLE FOR OPPORTUNITIES</div>
+        <h1 class="reveal in">Hi, I'm <span class="accent">Saad Gul Channa</span></h1>
+        <div class="hero-roles reveal in reveal-delay-1">
+          <span>Software Engineering Student</span><span>Full Stack Web Developer</span><span>AI Enthusiast</span>
+        </div>
+        <p class="hero-desc reveal in reveal-delay-2">Building intelligent web experiences where clean design meets scalable engineering. I turn real-world problems into fast, thoughtful software.</p>
+        <div class="hero-actions reveal in reveal-delay-3">
+          <a href="#projects" class="btn btn-primary magnetic">View Projects</a>
+          <a href="#contact" class="btn btn-ghost magnetic">Get In Touch</a>
+        </div>
+      </div>
+
+      <div class="terminal reveal in reveal-delay-2" id="terminalCard">
+        <div class="terminal-bar">
+          <span class="tdot red"></span><span class="tdot yellow"></span><span class="tdot green"></span>
+          <span class="terminal-title">saad@portfolio: ~</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="prompt">&gt;</span> whoami</div>
+          <div id="typed-line" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><span class="line"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <canvas id="tech-portrait-canvas" aria-hidden="true"></canvas>
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="orbit-wrap" aria-hidden="true">
+          <svg viewBox="0 0 300 300">
+            <circle class="orbit-ring" cx="150" cy="150" r="130"/>
+            <circle class="orbit-ring" cx="150" cy="150" r="90"/>
+            <circle class="orbit-ring" cx="150" cy="150" r="50"/>
+            <g class="orbit-node"><circle class="orbit-dot" cx="150" cy="20" r="6"/></g>
+            <g class="orbit-node rev"><circle class="orbit-dot amber" cx="150" cy="60" r="5"/></g>
+            <g class="orbit-node" style="animation-duration:14s;"><circle class="orbit-dot" cx="150" cy="100" r="4"/></g>
+            <text x="150" y="155" text-anchor="middle" font-family="Space Grotesk" font-size="15" fill="#F8F9FA" font-weight="600">SGC</text>
+            <text x="150" y="174" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8B949E">est. 2022</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow reveal">About</div>
+        <h2 class="section-title reveal">Engineering with intention, learning without limits.</h2>
+        <div class="about-text reveal reveal-delay-1">
+          <p>I'm a <strong>Software Engineering student</strong> with a genuine love for <strong>Full Stack Development</strong> — the kind that shows up in late nights refactoring a component just to get the spacing right, or rethinking a database schema so it scales cleanly.</p>
+          <p>I care about building applications that are <strong>fast, accessible, and genuinely useful</strong>, not just functional. Lately, that curiosity has pulled me toward <strong>AI</strong> — exploring how intelligent systems can make software smarter, not just bigger.</p>
+          <p>Above all, I'm a <strong>continuous learner and problem solver</strong>. Clean code and thoughtful user experience aren't separate goals for me — they're the same goal, approached from two sides.</p>
+        </div>
+        <div class="about-stats reveal reveal-delay-2">
+          <div class="stat"><div class="num">4+</div><div class="label">Real World Projects</div></div>
+          <div class="stat"><div class="num">2</div><div class="label">Core Stacks — MERN &amp; AI</div></div>
+          <div class="stat"><div class="num">100%</div><div class="label">Responsive Builds</div></div>
+          <div class="stat"><div class="num">∞</div><div class="label">Curiosity to Learn</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE STRIP -->
+  <div class="exp-strip">
+    <div class="wrap exp-grid">
+      <div class="exp-item reveal"><div class="n">4<span class="plus">+</span></div><div class="t">Real World Projects</div></div>
+      <div class="exp-item reveal reveal-delay-1"><div class="n">AI</div><div class="t">Integrated Applications</div></div>
+      <div class="exp-item reveal reveal-delay-2"><div class="n">Git</div><div class="t">Version Control Workflow</div></div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <svg class="constellation-svg" id="skillsConstellation" aria-hidden="true"></svg>
+    <div class="wrap">
+      <div class="eyebrow reveal">Skills</div>
+      <h2 class="section-title reveal">The toolkit behind the build.</h2>
+      <p class="section-sub reveal">A frontend-leaning full stack skill set, sharpened through shipped projects rather than tutorials alone.</p>
+
+      <div class="skills-cols">
+        <div class="reveal">
+          <div class="skill-group-title">Frontend</div>
+          <div class="skill-card" data-pct="92">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M8 8h8l-.4 4.5H9.4"/></svg>HTML5</div><span class="skill-pct">92%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-card" data-pct="88">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M16 8H8l.3 8L12 17.5 15.7 16"/></svg>CSS3</div><span class="skill-pct">88%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-card" data-pct="90">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 14v-4M12 14V8M16 14v-2"/></svg>JavaScript</div><span class="skill-pct">90%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-card" data-pct="87">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.3"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>React.js</div><span class="skill-pct">87%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-card" data-pct="85">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12c3-6 15-6 18 0"/><path d="M3 12c3 6 15 6 18 0"/></svg>Tailwind CSS</div><span class="skill-pct">85%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="skill-group-title">Backend</div>
+          <div class="skill-card" data-pct="80">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4.6v10.8L12 22l-8-4.6V6.6L12 2z"/><path d="M12 22V12M20 6.6L12 12 4 6.6"/></svg>Node.js</div><span class="skill-pct">80%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+
+          <div class="skill-group-title" style="margin-top:30px;">Tools</div>
+          <div class="skill-card" data-pct="86">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="12" r="2.4"/><path d="M6 8.4V15.6M8.2 12H16"/></svg>Git</div><span class="skill-pct">86%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+          <div class="skill-card" data-pct="78">
+            <div class="skill-top"><div class="skill-name"><svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 3v18M3 8h5"/></svg>Figma</div><span class="skill-pct">78%</span></div>
+            <div class="skill-bar"><div class="skill-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="skill-group-title">Focus Areas</div>
+          <div class="skill-card additional" data-pct="90"><div class="skill-top"><div class="skill-name">AI Enthusiast</div><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+          <div class="skill-card additional" data-pct="88"><div class="skill-top"><div class="skill-name">Frontend Specialist</div><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+          <div class="skill-card additional" data-pct="91"><div class="skill-top"><div class="skill-name">Responsive Design</div><span class="skill-pct">91%</span></div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+          <div class="skill-card additional" data-pct="82"><div class="skill-top"><div class="skill-name">REST APIs</div><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+          <div class="skill-card additional" data-pct="84"><div class="skill-top"><div class="skill-name">UI/UX Design</div><span class="skill-pct">84%</span></div><div class="skill-bar"><div class="skill-bar-fill"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <svg class="constellation-svg" id="projectsConstellation" aria-hidden="true"></svg>
+    <div class="wrap">
+      <div class="eyebrow reveal">Selected Work</div>
+      <h2 class="section-title reveal">Projects worth a closer look.</h2>
+      <p class="section-sub reveal">A mix of e-commerce, product design, and AI-driven platforms — built end to end.</p>
+
+      <div class="projects-grid">
+        <article class="project-card reveal tilt">
+          <div class="fx-reflection" aria-hidden="true"></div>
+          <div class="project-visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Fashion Store</h3>
+            <p class="project-desc">A modern e-commerce fashion website with clean UI, product listings, shopping cart functionality, and a smooth end-to-end shopping experience.</p>
+            <div class="project-tags"><span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Node.js</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-1 tilt">
+          <div class="fx-reflection" aria-hidden="true"></div>
+          <div class="project-visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3v18M6 3c3 0 3 3 0 3M14 3v9M18 3v9M16 12v9M6 12h.01"/></svg>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Zeus Restaurant Menu</h3>
+            <p class="project-desc">An elegant digital restaurant menu with responsive layouts, categorized food items, and an optimized, modern browsing experience.</p>
+            <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-2 tilt">
+          <div class="fx-reflection" aria-hidden="true"></div>
+          <div class="project-visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/><circle cx="16" cy="15" r="2"/></svg>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">AI Integrated Event Management System</h3>
+            <p class="project-desc">A smart event management platform enhanced with AI features for event planning, scheduling, and richer user interaction.</p>
+            <div class="project-tags"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">AI APIs</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal reveal-delay-3 tilt">
+          <div class="fx-reflection" aria-hidden="true"></div>
+          <div class="project-visual">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/></svg>
+          </div>
+          <div class="project-body">
+            <span class="project-status"><span class="d"></span>Currently Working</span>
+            <h3 class="project-title">Vizi Audit AI</h3>
+            <p class="project-desc">An AI-powered code auditing platform that analyzes source code, detects issues, provides intelligent suggestions, and helps improve overall code quality.</p>
+            <div class="project-tags"><span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">AI APIs</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="eyebrow reveal">Journey</div>
+      <h2 class="section-title reveal">How I got here.</h2>
+      <p class="section-sub reveal">Every stage built on the last — from first lines of HTML to AI-powered platforms.</p>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Stage 01</div>
+          <div class="tl-title">Started Web Development</div>
+          <div class="tl-desc">Wrote my first lines of HTML and CSS, and got hooked on turning ideas into something visible in the browser.</div>
+        </div>
+        <div class="tl-item reveal reveal-delay-1">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Stage 02</div>
+          <div class="tl-title">Learned Frontend Development</div>
+          <div class="tl-desc">Went deeper into JavaScript, React, and Tailwind CSS — learning to build interfaces that feel as good as they look.</div>
+        </div>
+        <div class="tl-item reveal reveal-delay-2">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Stage 03</div>
+          <div class="tl-title">Built Full Stack Projects</div>
+          <div class="tl-desc">Connected the frontend to real backends with Node.js, shipping complete products like Fashion Store and Zeus Menu.</div>
+        </div>
+        <div class="tl-item reveal reveal-delay-3">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Stage 04</div>
+          <div class="tl-title">Started AI Development</div>
+          <div class="tl-desc">Began integrating AI APIs into web applications, exploring how intelligence can make software genuinely smarter.</div>
+        </div>
+        <div class="tl-item current reveal reveal-delay-4">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Now</div>
+          <div class="tl-title">Currently Building Vizi Audit AI</div>
+          <div class="tl-desc">Developing an AI-powered code auditing platform to help developers write cleaner, more reliable code.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Contact</div>
+        <h2 class="section-title">Let's build something worth shipping.</h2>
+        <p class="section-sub" style="margin-bottom:0;">Open to internships, freelance work, and collaborations. I usually reply within a day.</p>
+        <div class="contact-links">
+          <a class="contact-link magnetic" id="emailLink" href="mailto:saadchanna786110@gmail.com?subject=Portfolio%20Inquiry&body=Hello%20Saad%2C%0D%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you." aria-label="Send an email to Saad Gul Channa">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div class="meta"><small>Email</small><span>saadchanna786110@gmail.com</span></div>
+          </a>
+          <a class="contact-link magnetic" id="githubLink" href="https://github.com/saadchanna-09" target="_blank" rel="noopener noreferrer" aria-label="Open Saad Gul Channa's GitHub profile in a new tab">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.9 1a10 10 0 015.2 0c2-1.3 2.9-1 2.9-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 4-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2z"/></svg>
+            <div class="meta"><small>GitHub</small><span>github.com/saadchanna-09</span></div>
+          </a>
+          <a class="contact-link magnetic" id="linkedinLink" href="https://www.linkedin.com/in/saad-gul-channa-2616572a5/" target="_blank" rel="noopener noreferrer" aria-label="Open Saad Gul Channa's LinkedIn profile in a new tab">
+            <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg>
+            <div class="meta"><small>LinkedIn</small><span>linkedin.com/in/saad-gul-channa-2616572a5</span></div>
+          </a>
+          <a class="contact-link magnetic" id="resumeLink" href="assets/Saad_Gul_Channa_Resume.pdf" download="Saad_Gul_Channa_Resume.pdf" aria-label="Download Saad Gul Channa's resume as PDF">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+            <div class="meta"><small>Resume</small><span id="resumeLabel">Download PDF</span></div>
+          </a>
+        </div>
+      </div>
+
+      <form class="reveal reveal-delay-1" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" required aria-required="true" aria-describedby="nameError" maxlength="100" autocomplete="name">
+          <p class="form-note" id="nameError" role="alert" style="display:none; color:var(--amber);"></p>
+        </div>
+        <div class="form-group">
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" placeholder="jane@company.com" required aria-required="true" aria-describedby="emailError" maxlength="254" autocomplete="email">
+          <p class="form-note" id="emailError" role="alert" style="display:none; color:var(--amber);"></p>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." required aria-required="true" aria-describedby="messageError" maxlength="2000"></textarea>
+          <p class="form-note" id="messageError" role="alert" style="display:none; color:var(--amber);"></p>
+        </div>
+        <button type="submit" class="btn btn-primary magnetic" id="submitBtn" style="width:100%; justify-content:center;">
+          <span id="submitLabel">Send Message</span>
+        </button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite">I'll get back to you within a day.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="footer-copy">© <span id="year"></span> Saad Gul Channa. Built with care, one commit at a time.</div>
+    <div class="footer-social">
+      <a href="https://github.com/saadchanna-09" target="_blank" rel="noopener noreferrer" aria-label="Open Saad Gul Channa's GitHub profile in a new tab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1.1 1.5 1.1.9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.9 1a10 10 0 015.2 0c2-1.3 2.9-1 2.9-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 4-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2z"/></svg></a>
+      <a href="https://www.linkedin.com/in/saad-gul-channa-2616572a5/" target="_blank" rel="noopener noreferrer" aria-label="Open Saad Gul Channa's LinkedIn profile in a new tab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg></a>
+      <a href="mailto:saadchanna786110@gmail.com?subject=Portfolio%20Inquiry&body=Hello%20Saad%2C%0D%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you." aria-label="Send an email to Saad Gul Channa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/fx.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "saad-gul-channa-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio for Saad Gul Channa — static site, no framework, no runtime dependencies.",
+  "scripts": {
+    "build": "node scripts/generate-config.js",
+    "start": "npx serve . -l 5173"
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,28 @@
+# Netlify header rules — https://docs.netlify.com/routing/headers/
+# Applies HTTP-only security headers that <meta> tags cannot enforce
+# (X-Frame-Options, X-Content-Type-Options, Permissions-Policy, HSTS)
+# plus sane caching for static assets.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.emailjs.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests
+  X-XSS-Protection: 0
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/main.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# config.js changes per-deploy (env-driven) — never cache it long-term
+/assets/js/config.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*.pdf
+  Cache-Control: public, max-age=86400
+  Content-Disposition: inline
